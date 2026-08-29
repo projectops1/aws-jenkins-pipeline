@@ -1,27 +1,17 @@
 pipeline {
     agent any
-    
-    environment {
-        IMAGE_NAME = "my-aws-app"
-        PORT       = "5000"
-    }
-    
+
     stages {
-        stage('Build Docker Image') {
+        stage('Checkout') {
             steps {
-                echo "Building Docker Image..."
-                sh "docker build -t ${IMAGE_NAME}:latest ."
+                // This explicitly clones your repo into the workspace
+                checkout scm
             }
         }
-
-        stage('Deploy on AWS EC2') {
+        stage('Build Docker Image') {
             steps {
-                echo "Cleaning up older instances..."
-                sh "docker stop ${IMAGE_NAME} || true"
-                sh "docker rm ${IMAGE_NAME} || true"
-                
-                echo "Launching application container..."
-                sh "docker run -d --name ${IMAGE_NAME} -p ${PORT}:${PORT} ${IMAGE_NAME}:latest"
+                // Your commented Dockerfile build command
+                sh 'docker build -t my-aws-app:latest .'
             }
         }
     }
